@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerFinder - Descubra sua Área Profissional</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🧭</span>
+                <h1>CareerFinder</h1>
+            </div>
+            <p class="subtitle">Descubra as melhores áreas profissionais com base no seu perfil</p>
+        </header>
+
+        <!-- Form Section -->
+        <main class="main-content">
+            <form id="profileForm" class="profile-form" enctype="multipart/form-data">
+                <!-- Cursos -->
+                <div class="form-group">
+                    <label for="courses">
+                        <span class="label-icon">🎓</span>
+                        Cursos e Formações
+                    </label>
+                    <textarea 
+                        id="courses" 
+                        name="courses" 
+                        placeholder="Ex: Ciência da Computação, Python, Machine Learning, MBA em Gestão..."
+                        rows="4"
+                        aria-describedby="courses-help"
+                    ></textarea>
+                    <small id="courses-help" class="form-help">Separe os cursos por vírgula. Inclua graduação, pós, cursos livres e certificações.</small>
+                </div>
+
+                <!-- Idiomas -->
+                <div class="form-group">
+                    <label for="languages">
+                        <span class="label-icon">🌐</span>
+                        Idiomas
+                    </label>
+                    <textarea 
+                        id="languages" 
+                        name="languages" 
+                        placeholder="Ex: Português (nativo), Inglês (avançado), Espanhol (intermediário)..."
+                        rows="3"
+                        aria-describedby="languages-help"
+                    ></textarea>
+                    <small id="languages-help" class="form-help">Informe os idiomas que você domina e o nível de proficiência.</small>
+                </div>
+
+                <!-- Upload de Currículo -->
+                <div class="form-group">
+                    <label for="resume">
+                        <span class="label-icon">📄</span>
+                        Currículo (opcional)
+                    </label>
+                    <div class="file-upload-area" id="dropZone">
+                        <input 
+                            type="file" 
+                            id="resume" 
+                            name="resume" 
+                            accept=".pdf,.doc,.docx,.txt"
+                            aria-describedby="resume-help"
+                        >
+                        <div class="file-upload-content">
+                            <span class="upload-icon">📎</span>
+                            <p>Arraste seu currículo aqui ou <strong>clique para selecionar</strong></p>
+                            <small>Formatos aceitos: PDF, DOC, DOCX, TXT (máx. 5MB)</small>
+                        </div>
+                        <div class="file-selected" id="fileSelected" hidden>
+                            <span>✅</span>
+                            <span id="fileName"></span>
+                            <button type="button" id="removeFile" class="btn-remove" aria-label="Remover arquivo">✕</button>
+                        </div>
+                    </div>
+                    <small id="resume-help" class="form-help">Anexar o currículo melhora a precisão das recomendações.</small>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <span class="btn-text">Descobrir Áreas Profissionais</span>
+                    <span class="btn-loading" hidden>
+                        <span class="spinner"></span>
+                        Analisando perfil...
+                    </span>
+                </button>
+            </form>
+
+            <!-- Results Section -->
+            <section id="results" class="results-section" hidden aria-live="polite">
+                <h2 class="results-title">🎯 Áreas Recomendadas para Você</h2>
+                <p class="results-subtitle" id="resultsSummary"></p>
+                <div id="recommendationsList" class="recommendations-list"></div>
+                <button type="button" class="btn-retry" id="retryBtn">
+                    ↺ Fazer Nova Análise
+                </button>
+            </section>
+
+            <!-- Error Section -->
+            <div id="errorMessage" class="error-message" hidden role="alert">
+                <span>⚠️</span>
+                <p id="errorText"></p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>CareerFinder &copy; 2025 — Ferramenta de orientação profissional</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
